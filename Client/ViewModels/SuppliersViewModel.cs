@@ -31,7 +31,7 @@ public partial class SuppliersViewModel : ViewModelBase
 
     public SuppliersViewModel()
     {
-        PageTitle = "Råvaror";
+        PageTitle = "Leverantörer";
     }
 
     public SuppliersViewModel(IGenericRepository<Supplier> repo, MainWindowViewModel mainWindowViewModel)
@@ -61,7 +61,6 @@ public partial class SuppliersViewModel : ViewModelBase
             if (_repo is not null)
             {
                 var entities = await _repo.ListAsync(new SupplierSpecification(SearchValue));
-               // Suppliers = new ObservableCollection<SupplierListDto>([.. entities.Select(p=>p.MapTo())]);//(entities.Select(p=>p.MapTo()).ToList());
                  Suppliers = [with(entities.Select((s,index) =>
                  {
                      var val = s.MapTo();
@@ -94,20 +93,6 @@ public partial class SuppliersViewModel : ViewModelBase
             Console.Write(ex.Message);
         }
     }
-     [RelayCommand]
-    private async Task Edit(int id)
-    {
-        var supplier = await _repo!.FindByIdAsync(id);
-        if (supplier is not null)
-        {
-            Console.WriteLine(supplier.SupplierName);
-        }
-        else
-        {
-            Console.WriteLine("Hittade inget!!!");
-        }
-    }
-
 
 
     [RelayCommand]
@@ -120,7 +105,7 @@ public partial class SuppliersViewModel : ViewModelBase
             _repo.Delete(supplier);
                if (await _repo.SaveAllAsync())
                 {
-                    Console.WriteLine("Saved");
+                    Console.WriteLine("Leverantör sparad");
                      await LoadSupplier();
                 }
 

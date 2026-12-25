@@ -21,7 +21,7 @@
                     <StackPanel Grid.Row="0" Spacing="10">
                         <StackPanel Orientation="Horizontal" Spacing="20">
                             <Svg Width="60" Path="/Assets/Images/Bagerilogo.svg"></Svg>
-                            <TextBlock VerticalAlignment="Center" Text="MorMor Dagny's Bageri" FontSize="20" TextWrapping="Wrap" MaxWidth="200"  Foreground="{DynamicResource ForegroundColor}" />
+                            <TextBlock VerticalAlignment="Center" Text="Mormor Dagnys Bageri" FontSize="20" TextWrapping="Wrap" MaxWidth="200"  Foreground="{DynamicResource ForegroundColor}" />
                         </StackPanel>
                         <Button Command="{Binding GoToHomeCommand}" >
                             <StackPanel Orientation="Horizontal" Spacing="10

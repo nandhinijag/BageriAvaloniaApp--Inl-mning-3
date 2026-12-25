@@ -10,9 +10,25 @@
   </Design.PreviewWith>
 
   <!-- Add Styles Here -->
-  <Style Selector="TextBlock.pageTitle">
+   <Style Selector="TextBlock.pageTitle">
     <Setter Property="FontSize" Value="40"/>
+    <Setter Property="TextDecorations" Value="Underline"/>
     <Setter Property="TextAlignment" Value="Center"/>
     <Setter Property="Margin" Value="0 0 0 40"/>
+  </Style>
+  <Style Selector="TextBlock.homepageText">
+    <Setter Property="FontSize" Value="20"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+    <Setter Property="FontFamily" Value="Segoe UI"/>
+  </Style>
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontSize" Value="20"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="FontFamily" Value="Segoe UI"/>
+    <Setter Property="TextDecorations" Value="Underline"/>
+  </Style>
+   <Style Selector="TextBlock.Border">
+    <Setter Property="FontSize" Value="20"/>
+    <Setter Property="Foreground" Value="White"/>
   </Style>
 </Styles>

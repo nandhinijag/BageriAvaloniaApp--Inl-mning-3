@@ -23,9 +23,7 @@ public class RawMaterialConfiguration : IEntityTypeConfiguration<RawMaterial>
             .HasMaxLength(15)
             .IsRequired()
             .IsUnicode(false);
-
-        builder.Property(r => r.QuantityInStock).HasColumnName("quantityinstock");
-
+            
         builder
             .Property(r => r.PricePerKg)
             .HasColumnName("priceperkg")

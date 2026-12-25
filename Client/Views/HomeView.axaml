@@ -6,14 +6,12 @@
              x:Class="Client.Views.HomeView">
      
     <StackPanel  Margin="20">
-      <TextBlock Classes="pageTitle" Text="Välkommen till Westcoast Education"/>
+      <TextBlock Classes="pageTitle" Text="Välkommen till Mormor Dagnys Bageri!"/>
 
-      <TextBlock Classes="heading" Text="BageriApp"/>
+      <TextBlock Classes="heading" Text="Applikation för hantering av leverantörer och råvaror"/>
       <TextBlock Classes="homepageText"
                  Text="{DynamicResource homeIntroduction}" />
-      <TextBlock Classes="heading" Text="Kontakt Information"/>
-      <TextBlock Classes="homepageText"
-                 Text="{DynamicResource Kontaktinformation}" />
+     
     </StackPanel>
 
 </UserControl>

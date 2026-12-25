@@ -17,7 +17,7 @@
             ColumnDefinitions="*,Auto"
             ColumnSpacing="20">
         <TextBox Grid.Column="0" Text="{Binding SearchValue}"
-                 PlaceholderText="Sök efter råvarornamn"
+                 PlaceholderText="Sök efter råvarnamn"
                  HorizontalAlignment="Left"
                  Height = "50"
                  Width="400"
@@ -31,7 +31,7 @@
         <Button Grid.Column="1" HorizontalAlignment="Left" Classes="form" Margin="10" MaxWidth="300" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToAddRawMaterialCommand}">
           <StackPanel Orientation="Horizontal">
             <Label FontFamily="{DynamicResource IconFont}" Content="&#xe3d4;" Padding="0 5 5 0"/>
-            <Label Content="Lägg till råvaror"/>
+            <Label Content="Lägg till råvara"/>
           </StackPanel>
         </Button>
       </Grid>
@@ -42,7 +42,7 @@
       <!-- Rubriker -->
       <Grid ColumnDefinitions="150,250,350,150,*">
         <Label Grid.Column="0" Content="Artikelnr" />
-        <Label Grid.Column="1" Content="RåvarorNamn"  />
+        <Label Grid.Column="1" Content="Råvarornamn"  />
         <Label Grid.Column="2" Content="Leverantör"/>
         <Label Grid.Column="3" Content="Pris/Kg"/>
         <Label Grid.Column="4" HorizontalAlignment="Right" />

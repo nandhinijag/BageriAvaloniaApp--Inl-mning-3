@@ -130,10 +130,6 @@ namespace Infrastructure.Data.Migrations
                         .HasColumnType("numeric(18,2)")
                         .HasColumnName("priceperkg");
 
-                    b.Property<int>("QuantityInStock")
-                        .HasColumnType("integer")
-                        .HasColumnName("quantityinstock");
-
                     b.Property<int?>("SupplierId")
                         .HasColumnType("integer")
                         .HasColumnName("supplier_id");

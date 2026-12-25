@@ -44,7 +44,7 @@
         <Label Grid.Column="0" Content="Sr.Nr" /> 
         <Label Grid.Column="1" Content="Leverantörnamn"  />
         <Label Grid.Column="2" Content="Kontaktperson"/>
-        <Label Grid.Column="3" Content="Address"/>
+        <Label Grid.Column="3" Content="Adress"/>
         <Label Grid.Column="4" Content="E-Post"/>
         <Label Grid.Column="5" Content="Telefon"/>
         <Label Grid.Column="6" HorizontalAlignment="Right" />

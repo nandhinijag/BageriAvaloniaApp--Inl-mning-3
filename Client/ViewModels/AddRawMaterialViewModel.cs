@@ -35,7 +35,7 @@ public partial class AddRawMaterialViewModel : ViewModelBase
     // TODO: Ta bort när allt fungerar...
     public AddRawMaterialViewModel()
     {
-        PageTitle = "Ny Råvara";
+        PageTitle = "Ny råvara";
        
     }
 
@@ -45,7 +45,7 @@ public partial class AddRawMaterialViewModel : ViewModelBase
     {
         _repo = repo;
         _supprepo = supprepo;
-        PageTitle = "Ny Råvara";
+        PageTitle = "Ny råvara";
          Init();
     }
     private async void Init()
@@ -65,7 +65,6 @@ public partial class AddRawMaterialViewModel : ViewModelBase
                 {
                     ItemNumber = ItemNumber,
                     ItemName = ItemName,
-                    QuantityInStock = QuantityInStock,
                     PricePerKg = PricePerKg,
                     SupplierId = SelectedSupplier?.Id
 
@@ -74,7 +73,7 @@ public partial class AddRawMaterialViewModel : ViewModelBase
                 _repo.Add(rm);
                 if (await _repo.SaveAllAsync())
                 {
-                    Console.WriteLine("Saved");
+                    Console.WriteLine("Sparad råvara");
                 }
 
                 ClearData();

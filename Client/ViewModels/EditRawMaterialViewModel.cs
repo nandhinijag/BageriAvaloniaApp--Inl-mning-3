@@ -34,14 +34,14 @@ public partial class EditRawMaterialViewModel : ViewModelBase
 
     public EditRawMaterialViewModel()
     {
-        PageTitle = "Radera Råvara";
+        PageTitle = "Redigera råvara";
 
     }
     public EditRawMaterialViewModel(IGenericRepository<RawMaterial> repo, IGenericRepository<Supplier> supprepo)
     {
         _repo = repo;
         _supprepo = supprepo;
-        PageTitle = "Ny Råvara";
+        PageTitle = "Redigera råvara";
     }
     public async void Init(int id)
     {
@@ -60,7 +60,7 @@ public partial class EditRawMaterialViewModel : ViewModelBase
                 var rawMaterial = await _repo!.FindByIdAsync(_editrawMaterialId);
                 if (rawMaterial is null)
                 {
-                    Console.WriteLine("Raw material not found!");
+                    Console.WriteLine("Hittade ingen råvara!!");
                     return;
                 }
 
@@ -76,7 +76,7 @@ public partial class EditRawMaterialViewModel : ViewModelBase
                 }
                 else
                 {
-                    Console.WriteLine("No changes saved!");
+                    Console.WriteLine("Inga ändringar sparade!");
                 }
 
             }

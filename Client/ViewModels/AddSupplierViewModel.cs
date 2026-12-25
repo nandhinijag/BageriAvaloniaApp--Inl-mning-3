@@ -34,13 +34,13 @@ public partial class AddSupplierViewModel : ViewModelBase
     public partial PostalCode? SelectedPostalCode { get; set; }
     public AddSupplierViewModel()
     {
-        PageTitle = "Ny Leverantör";
+        PageTitle = "Ny leverantör";
     }
     public AddSupplierViewModel(IGenericRepository<Supplier> supprepo, IGenericRepository<PostalCode> porepo)
     {
         _supprepo = supprepo;
         _porepo = porepo;
-        PageTitle = "Ny Leverantör";
+        PageTitle = "Ny leverantör";
         Init();
 
     }
@@ -81,7 +81,7 @@ public partial class AddSupplierViewModel : ViewModelBase
                 _supprepo.Add(supplier);
                 if (await _supprepo.SaveAllAsync())
                 {
-                    Console.WriteLine("New Supplier Saved");
+                    Console.WriteLine("Leverantör sparad");
                 }
 
                 ClearData();

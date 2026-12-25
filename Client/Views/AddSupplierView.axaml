@@ -33,7 +33,7 @@
 </ComboBox>
 <TextBox Text="{Binding City}" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Left"  IsReadOnly="True" MinWidth="200"/>
         </Grid>
-        <StackPanel Spacing="20" Margin="0 30 0 0 " Orientation="Horizontal" HorizontalAlignment="Center">
+        <StackPanel Spacing="20" Margin="120 35 0 0 " Orientation="Horizontal" HorizontalAlignment="Center">
           <Button Classes="form" Command="{Binding SaveCommand}">
             <StackPanel Orientation="Horizontal">
               <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe248;" />

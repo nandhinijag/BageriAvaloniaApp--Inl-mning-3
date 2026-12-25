@@ -90,47 +90,6 @@ public partial class RawMaterialsViewModel : ViewModelBase
             Console.WriteLine("Hittade inget!!!");
         }
     }
-    // [RelayCommand]
-    // private async Task SaveEdit()
-    // {
-    //     try
-    //     {
-    //         if (_repo is not null)
-    //         {
-    //             var rawMaterial = await _repo!.FindByIdAsync(_editrawMaterialId);
-    //             if (rawMaterial is null)
-    //             {
-    //                 Console.WriteLine("Raw material not found!");
-    //                 return;
-    //             }
-
-
-    //             rawMaterial.PricePerKg = EditPrice;
-    //             rawMaterial.SupplierId = EditedSupplier?.Id;
-    //              _repo.Update(rawMaterial);
-
-    //             if (await _repo.SaveAllAsync())
-    //             {
-    //                 Console.WriteLine("Råvara uppdaterad!");
-    //                 ShowDialog = false;
-    //                 await LoadRawMaterials();
-    //             }
-    //             else
-    //             {
-    //                 Console.WriteLine("No changes saved!");
-    //             }
-
-    //         }
-    //     }
-
-    //     catch (Exception ex)
-    //     {
-    //         Console.WriteLine(ex.Message);
-    //     }
-
-    // }
-
-
 
     private async Task LoadRawMaterials()
     {

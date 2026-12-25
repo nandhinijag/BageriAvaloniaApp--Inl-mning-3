@@ -55,16 +55,16 @@
     <Setter Property="Padding" Value="30 7"/>
     <Setter Property="HorizontalAlignment" Value="Stretch"/>
     <Setter Property="HorizontalContentAlignment" Value="Center" />
-    <Setter Property="MinWidth" Value="250" />
+    <Setter Property="MinWidth" Value="150" />
     <Setter Property="BorderBrush" Value="White" />
     <Setter Property="BorderThickness" Value="2" />
     <Setter Property="CornerRadius" Value="50" />
   </Style>
 
   <Style Selector="Button.form:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="#060681"/>
+    <Setter Property="Background" Value="#421B0C"/>
     <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
-    <Setter Property="BorderBrush" Value="#4472F2" />
+    <Setter Property="BorderBrush" Value="#F29B44" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="FontWeight" Value="SemiBold"/>
   </Style>
