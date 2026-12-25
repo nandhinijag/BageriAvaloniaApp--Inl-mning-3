@@ -53,12 +53,12 @@ VALUES
 INSERT INTO rawmaterials
 (itemnumber, itemname, quantityinstock, priceperkg, supplier_id)
 VALUES
-('101', 'Flour', 20, 30.00, 1),
-('102', 'Sugar', 25, 20.00, 2),
-('103', 'Milk', 20, 10.00, 3),
-('104', 'Egg', 10, 40.00, 4),
-('105', 'Butter', 5, 40.00, 1),
-('106', 'Chocolate', 10, 300.00, 2);
+('101', 'Flour',30.00, 1),
+('102', 'Sugar',20.00, 2),
+('103', 'Milk',10.00, 3),
+('104', 'Egg',40.00, 4),
+('105', 'Butter',40.00, 1),
+('106', 'Chocolate',300.00, 2);
 
 SELECT
     p.postalcode,
