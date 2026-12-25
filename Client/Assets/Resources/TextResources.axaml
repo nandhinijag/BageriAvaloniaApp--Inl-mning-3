@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Add Resources Here -->
+    <x:String x:Key="homeIntroduction">
+     
+Här kan du enkelt hantera bageriets råvaror och leverantörer. Du kan lägga till och ta bort leverantörer samt lägga till och uppdatera råvaror.
+Appen hjälper dig att hålla informationen om råvaror och leverantörer organiserad och uppdaterad.
+
+ 
+    </x:String>
+    <x:String x:Key="Kontaktinformation">
+📞 Telefon: 031-123 456
+🕒 Öppettider: Alla dagar kl. 08.00 - 17.00
+✉ info@dagnysbageri.se
+        </x:String>
+</ResourceDictionary>

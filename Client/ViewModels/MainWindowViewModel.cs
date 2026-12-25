@@ -1,0 +1,46 @@
+﻿using Client.Factories;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+namespace Client.ViewModels;
+
+public partial class MainWindowViewModel : ViewModelBase
+{
+    private readonly PageViewFactory? _pageViewFactory;
+
+    [ObservableProperty]
+    public partial ViewModelBase CurrentView { get; set; } = new();
+
+    [ObservableProperty]
+    public partial bool IsBusy { get; set; }
+
+
+    public MainWindowViewModel() { }
+
+    public MainWindowViewModel(PageViewFactory pageViewFactory)
+    {
+        _pageViewFactory = pageViewFactory;
+        GoToHome();
+    }
+
+
+
+    [RelayCommand]
+    private void GoToHome() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Home);
+    [RelayCommand]
+    private void GoToRawMaterials() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.RawMaterials);
+    [RelayCommand]
+    private void GoToSuppliers() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Suppliers);
+    [RelayCommand]
+    private void GoToAddSupplier() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.AddSupplier);
+    [RelayCommand]
+    private void GoToAddRawMaterial() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.AddRawMaterial);
+    [RelayCommand]
+    private void GoToEditRawMaterial(int id)
+    {
+        CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.EditRawMaterial);
+        ((EditRawMaterialViewModel)CurrentView).Init(id);
+
+    }
+
+}

@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+              xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Views.SuppliersView"
+              x:DataType="vm:SuppliersViewModel">
+             <Design.DataContext>
+    <vm:SuppliersViewModel></vm:SuppliersViewModel>
+  </Design.DataContext>
+
+  <StackPanel>
+    <Grid RowDefinitions="Auto,Auto">
+    <TextBlock Grid.Row="0" Classes="pageTitle" Text="Leverantör"/>
+    <Grid Grid.Row="1"
+          ColumnDefinitions="*,Auto"
+          ColumnSpacing="20">
+    <TextBox Grid.Column="0" Text="{Binding SearchValue}"
+             PlaceholderText="Sök efter leverantörnamn"
+             HorizontalAlignment="Left"
+             Height = "50"
+             Width="400"
+             Padding="10"
+             FontSize="20"
+             FontWeight="SemiBold">
+      <TextBox.KeyBindings>
+        <KeyBinding Command="{Binding SearchCommand}" Gesture="Enter" />
+      </TextBox.KeyBindings>
+    </TextBox>
+    <Button Grid.Column="1" HorizontalAlignment="Left" Classes="form" Margin="10" MaxWidth="300" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToAddSupplierCommand}">
+      <StackPanel Orientation="Horizontal">
+        <Label FontFamily="{DynamicResource IconFont}" Content="&#xe3d4;" Padding="0 5 5 0"/>
+        <Label Content="Lägg till leverantör"/>
+      </StackPanel>
+    </Button>
+     </Grid>
+      </Grid>
+ 
+
+    <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
+      <!-- Rubriker -->
+      <Grid ColumnDefinitions="75,200,150,350,200,150,75,75">
+        <Label Grid.Column="0" Content="Sr.Nr" /> 
+        <Label Grid.Column="1" Content="Leverantörnamn"  />
+        <Label Grid.Column="2" Content="Kontaktperson"/>
+        <Label Grid.Column="3" Content="Address"/>
+        <Label Grid.Column="4" Content="E-Post"/>
+        <Label Grid.Column="5" Content="Telefon"/>
+        <Label Grid.Column="6" HorizontalAlignment="Right" />
+        <Label Grid.Column="7" HorizontalAlignment="Right" />
+      </Grid>
+    </Border>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+              HorizontalScrollBarVisibility="Auto"
+              MaxHeight="450">
+      <ItemsControl ItemsSource="{Binding Suppliers}" Margin="0 10 0 0">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Grid ColumnDefinitions="75,200,150,350,200,150,75,75">
+              <Label Grid.Column="0" Content="{Binding RowNumber}" />
+              <Label Grid.Column="1" Content="{Binding SupplierName}" />
+              <Label Grid.Column="2" Content="{Binding ContactPerson}" />
+              <TextBlock Grid.Column="3" Text="{Binding Address}" TextWrapping="Wrap"/>
+              <Label Grid.Column="4" Content="{Binding Email}"/>
+              <Label Grid.Column="5" Content="{Binding Phone}"/>
+              <Button Grid.Column="6" Classes="icon-delete" Command="{Binding $parent[UserControl].DataContext.DeleteCommand}" CommandParameter="{Binding Id}" HorizontalAlignment="Right" />           
+            </Grid>          
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+     </ScrollViewer>
+     <Popup IsOpen="{Binding ShowDialog}" Placement="Center">
+       <Border Background = "{DynamicResource WarningColor}" BorderBrush="{DynamicResource BrushColor}" BorderThickness="10">
+        <StackPanel>
+          <StackPanel Spacing="20">
+            <TextBlock Classes = "Border" Padding = "30" Text="Är du säker på att du vill ta bort leverantör?" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Command="{Binding ConfirmCommand}">Ja</Button>
+            <Button Command="{Binding CancelCommand}">Nej</Button>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+    </StackPanel>
+</UserControl>
+
